@@ -1,0 +1,33 @@
+/*========================================================
+    DESIGN SYSTEM
+        Language Hub Theme
+========================================================*/
+
+:root {
+    /* Primary colors */
+    --primary: #7A2E3A;
+    --primary-light: #A24A59;
+
+    /* Background */
+    --background: #FAF7F2;
+    --surface: #FFFFFF;
+    ---accent: #F2E8DC;
+
+    /* Text */
+    --text-primary: #2D2A26;
+    --text-secondary: #6B6661;
+
+    /* Status */
+    --success: #6E8B5B;
+    --danger: #B85042;
+
+    /* Border Radius */
+    --radius-small: 8px;
+    --radius-medium: 12px;
+    --radius-large: 20px;
+
+    /* Shadows */
+    --shadow-soft: 0 4px 12px rgba(0,0,0,0.8);
+    --shadow-medium: 0 8px 24px rgba(0,0,0,0.12);
+    
+}

@@ -1,0 +1,189 @@
+/*========================================================
+    LANGUAGES
+========================================================*/
+
+.languages {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6rem 5rem;
+    text-align: center;
+}
+
+.languages h2{
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.section-subtitle {
+    color: var(--text-secondary);
+    max-width: 800px;
+    margin: 0 auto 4rem;
+}
+
+.library {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 0;
+    margin-top: 5rem;
+}
+
+.book {
+    width: 95px;
+    height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    text-decoration: none;
+    color: white;
+    transition: .25s ease;
+    box-shadow:
+        inset -4px 0 rgba(255,255,255,0.12),
+        inset 4px 0 rgba(0, 0, 0, .12),
+        0 6px 10px rgba(0, 0, 0, .08);
+    border-left: 1px solid rgba(255,255,255,0.08);
+    border-right: 1px solid rgba(0, 0, 0, .15);
+}
+
+.book-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.book-title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.book-title-latin {
+    writing-mode: vertical-rl;
+    transform: translate(-50%, -50%) rotate(180deg);
+}
+
+.book-title-asian {
+    writing-mode: vertical-rl;
+    transform: translate(-50%, -50%) ;
+    font-size: 1.55rem;
+}
+
+.book-language{
+    position: absolute;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    opacity: .8;
+    letter-spacing: 1px;
+}
+
+.book-level {
+    position: absolute;
+    bottom: 38px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: .5rem;
+    opacity: .85;
+    text-align: center;
+}
+
+
+/* LANGUAGES */
+.japanese {background:#8A1C1C;}
+.korean {background: #1F4D8F;}
+.french {background:#2F6B45;}
+.hindi {background: #A85A1A;}
+.chinese {background: #f8bd64;}
+.english {background: #2e2b2b;}
+.italian {background: #5e306c;}
+
+.book.short{
+    height: 300px;
+}
+
+.book.medium{
+    height: 340px;
+}
+
+.book.tall{
+    height: 360px;
+}
+
+.book:hover {
+    transform:
+        translateY(-15px)
+        scale(1.03);
+}
+
+.book-decoration {
+    position: absolute;
+    top: 30px;
+    left: 18px;
+    right: 18px;
+    height: 2px;
+    background: #D4AF37;
+}
+
+.book-decoration.top{
+    top: 30px;
+}
+
+.book-decoration.bottom{
+    top: auto;
+    bottom: 30px;
+}
+
+.shelf {
+    height: 24px;
+    background: 
+        repeating-linear-gradient(
+            90deg,
+            #986739 0px,
+            #986739 20px,
+            #8A5931 20px,
+            #8A5931 40px
+        );
+        padding-bottom: 10px;
+    border-radius: 8px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+}
+
+
+
+/*========================================================
+    RESPONSIVE
+========================================================*/
+
+@media (max-width: 768px){
+    .library{
+        justify-content: flex-start;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-bottom: 1rem;
+        scrollbar-width: thin;
+    }
+    .book{
+        flex-shrink: 0;
+        width: 80px;
+    }
+    .languages{
+        padding: 4rem 2rem;
+    }
+    .shelf{
+        width: max-content;
+        min-width: 100%;
+    }
+}

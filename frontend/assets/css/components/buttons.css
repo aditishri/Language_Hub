@@ -1,0 +1,58 @@
+/*========================================================
+    key-button COMPONENTS
+========================================================*/
+
+.key-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: .85rem 1.6rem;
+
+    font-family: "Inter", sans-serif;
+    font-size: .95rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    user-select: none;
+
+    transition: 
+        all .15s ease;
+}
+
+.key-button.primary{
+    background: var(--primary);
+
+    color: white;
+
+    box-shadow:
+        0 6px 0 #5b2029,
+        0 10px 18px rgba(0,0,0,.15);
+}
+
+.key-button.secondary{
+    background: var(--accent);
+
+    color: var(--text-primary);
+
+    box-shadow:
+        0 6px 0 #d7cab8,
+        0 10px 18px rgba(0,0,0,.12);
+}
+
+.key-button:hover{
+    transform: translateY(-3px);
+}
+
+.key-button:active{
+    transform: translateY(4px);
+    
+    box-shadow:
+        0 2px 0 rgba(0,0,0,.25),
+        0 4px 8px rgba(0,0,0,.15);
+}

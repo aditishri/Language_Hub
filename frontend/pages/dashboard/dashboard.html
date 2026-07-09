@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Courses</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        if (localStorage.getItem("loggedIn") !== "true") {
+
+            sessionStorage.setItem(
+                "redirectAfterLogin",
+                "dashboard.html"
+            );
+
+            window.location.href = "login.html";
+        }
+    </script>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">MyWebsite</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-btn">Home</a></li>
+                
+                <li><a href="dashboard.html" class="nav-btn">My Courses</a></li>
+
+                <li id="login-item"><a href="login.html" class="nav-btn" onclick="sessionStorage.removeItem('redirectAfterLogin')">Login</a></li>
+
+                <li id="signup-item"><a href="signup.html" class="nav-btn" onclick="sessionStorage.removeItem('redirectAfterLogin')">Sign Up</a></li>
+
+                <li id="profile-item" style="display:none;"><a href="profile.html" class="nav-btn">Profile</a></li>
+            </ul>
+</nav>
+
+<div class="courses-container">
+
+    <h1>My Courses</h1>
+
+    <div id="courses-list"></div>
+
+</div>
+
+<script>
+    const courses = JSON.parse(
+        localStorage.getItem("courses")
+    ) || [];
+
+    const container =
+        document.getElementById("courses-list");
+
+    if(courses.length === 0){
+
+        container.innerHTML =
+        "<p>You haven't enrolled in any courses yet.</p>";
+
+    } else {
+
+        courses.forEach(course => {
+
+            container.innerHTML += `
+                <div class="course-card">
+                    <h3>${course.name}</h3>
+
+                    <div class="progress-bar">
+                        <div
+                            class="progress-fill"
+                            style="width:${course.progress}%">
+                        </div>
+                    </div>
+
+                    <p>${course.progress}% Complete</p>
+                </div>
+            `;
+        });
+    }
+    // const currentPage = window.location.pathname.split("/").pop();
+
+    // // Highlight active page
+    // document.querySelectorAll(".nav-btn").forEach(button => {
+    //     const href = button.getAttribute("href");
+
+    //     if (href === currentPage) {
+    //         button.classList.add("active");
+    //     }
+    // });
+
+    const currentPage = window.location.pathname.split("/").pop();
+
+    document.querySelectorAll(".nav-btn").forEach(button => {
+        const href = button.getAttribute("href");
+
+        if(href === currentPage){
+            button.classList.add("active");
+        }
+    });
+
+    // Hide Login button when on login page
+    if(currentPage === "login.html"){
+        document.getElementById("login-item").style.display = "none";
+    }
+
+    // Hide Sign Up button when on signup page
+    if(currentPage === "signup.html"){
+        document.getElementById("signup-item").style.display = "none";
+    }
+
+    // User logged in
+    if(localStorage.getItem("loggedIn") === "true"){
+
+        const loginItem = document.getElementById("login-item");
+        const signupItem = document.getElementById("signup-item");
+
+        if(loginItem) loginItem.remove();
+        if(signupItem) signupItem.remove();
+
+        document.getElementById("profile-item").style.display = "list-item";
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,219 @@
+html{
+    scroll-behavior: smooth;
+}
+
+/*========================================================
+    HERO
+========================================================*/
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 6rem 5rem;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-visual{
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-glow {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: rgba(128, 35, 45, .08);
+    filter: blur(60px);
+    z-index: 0;
+}
+
+.hero-content h1{
+    font-size: 4rem;    
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.hero-content p {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    max-width: 550px;
+    margin-bottom: 2.5rem;
+}
+
+.hero-placeholder {
+    height: 500px;
+    border-radius: 24px;
+    background: var(--accent);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-secondary)
+}
+
+.hero-tag {
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+}
+
+.hero-description {
+    color: var(--text-secondary);
+    max-width: 540px;
+    margin: 2rem 0;
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+
+.hero-buttons{
+    display: flex;
+    gap: 1rem;
+}
+
+.flashcard {
+    width: 340px;
+    height: 450px;
+    /* background: var(--surface); */
+    background: 
+        linear-gradient(
+            rgba(255,255,255,.96),
+            rgba(250,250,248,.98)
+        );
+    border-radius: 24px;
+    box-shadow: var(--shadow-medium);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    transition: transform .7s;
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+.flashcard-language {
+    color: var(--primary);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.flashcard h2{
+    font-size: 4rem;
+}
+
+.flashcard:hover {
+    transform:
+        translateY(-8px)
+        rotate(-2deg);
+}
+
+.flashcard-container {
+    width: 340px;
+    height: 440px;
+    perspective: 1200px;
+    position: relative;
+    z-index: 1;
+}
+
+.flashcard-container:hover .flashcard {
+    transform: rotateY(180deg);
+}
+
+.card-front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 24px;
+    background: var(--surface);
+    box-shadow: var(--shadow-medium);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    backface-visibility: hidden;
+    transform: rotateY(0deg);
+}
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 24px;
+    background: var(--surface);
+    box-shadow: var(--shadow-medium);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    backface-visibility: hidden;
+    transform: rotateY(180deg);
+}
+
+
+
+/*========================================================
+    RESPONSIVE
+========================================================*/
+
+@media (max-width: 1024px) {
+    .hero{
+        flex-direction: column;
+        text-align: center;
+        padding: 5rem 3rem;
+    }
+
+    .hero-content {
+        order: 1;
+    }
+
+    .hero-visual{
+        order: 2;
+        margin-top: 3rem;
+    }
+
+    .hero-buttons{
+        justify-content: center;
+    }
+
+    .hero-content h1{
+        font-size: 3rem;
+    }
+
+    .hero-content p{
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .flashcard,
+    .flashcard-container{
+        width: 300px;
+        height: 400px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .hero{
+        padding: 4rem 2rem;
+    }
+
+    .hero-content h1{
+        font-size: 2.5rem;
+    }
+
+    .hero-buttons{
+        flex-direction: column;
+        align-self: center;
+    }
+}

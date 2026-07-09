@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Language Learning Hub</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Language Hub</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-btn">Home</a></li>
+            
+            <li><a href="dashboard.html" class="nav-btn">My Courses</a></li>
+
+            <li id="login-item"><a href="login.html" class="nav-btn" onclick="sessionStorage.removeItem('redirectAfterLogin')">Login</a></li>
+
+            <li id="signup-item"><a href="signup.html" class="nav-btn" onclick="sessionStorage.removeItem('redirectAfterLogin')">Sign Up</a></li>
+
+            <li id="profile-item" style="display:none;"><a href="profile.html" class="nav-btn">Profile</a></li>
+        </ul>
+</nav>
+
+<div class="login-container">
+
+    <div class="login-card">
+
+        <h1>Welcome Back 👋</h1>
+
+        <form onsubmit="login(event)">
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" required>
+            </div>
+
+            <button type="submit" class="login-submit">
+                Login
+            </button>
+
+        </form>
+
+        <div class="signup-link">
+            Don't have an account?
+            <a href="signup.html">Sign Up</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const currentPage = window.location.pathname.split("/").pop();
+    const redirectPage =
+    sessionStorage.getItem("redirectAfterLogin");
+
+    if (
+        currentPage === "login.html" &&
+        redirectPage === "dashboard.html"
+    ) {
+
+        document.querySelectorAll(".nav-btn").forEach(button => {
+
+            if(button.getAttribute("href") === "dashboard.html"){
+                button.classList.add("active");
+            }
+
+        });
+    }
+
+
+    // Hide Login button while on Login page
+    document.getElementById("login-item").style.display = "none";
+
+    // Login function
+    function login(event){
+
+        event.preventDefault();
+
+        localStorage.setItem("loggedIn","true");
+
+        const redirectPage =
+            sessionStorage.getItem("redirectAfterLogin");
+
+        if(redirectPage){
+
+            sessionStorage.removeItem("redirectAfterLogin");
+            window.location.href = redirectPage;
+
+        }else{
+
+            window.location.href = "index.html";
+        }
+    }
+
+</script>
+
+</body>
+</html>
